@@ -1,15 +1,51 @@
+<script setup lang="ts">
+import type { NavigationMenuItem } from '@nuxt/ui'
+
+const route = useRoute()
+
+const items = computed<NavigationMenuItem[]>(() => [
+  {
+    label: 'Home',
+    to: '/',
+    active: route.path === '/',
+  },
+  {
+    label: 'Cats',
+    to: '/cats',
+    active: route.path === '/cats',
+  },
+  {
+    label: 'Kittens',
+    to: '/kittens',
+    active: route.path === '/kittens',
+  },
+  {
+    label: 'Nuustik',
+    to: '/kittens/nuustik',
+    active: route.path === '/kittens/nuustik',
+  },
+  {
+    label: 'any cat name',
+    to: '/kittens/anycatnamehere',
+    active: route.path === '/kittens/anycatnamehere',
+  },
+])
+</script>
+
 <template>
-  <div>
-    <nav>
-      <ul>
-        <li><NuxtLink to="/">home</NuxtLink></li>
-        <li><NuxtLink to="/cats">cats</NuxtLink></li>
-        <li><NuxtLink to="/kittens">kittens</NuxtLink></li>
-        <li><NuxtLink to="/kittens/nuustik">Nuustik</NuxtLink></li>
-        <li><NuxtLink to="/kittens/anycatnamehere">any cat name</NuxtLink></li>
-      </ul>
-    </nav>
+  <UApp>
+    <UHeader title="Blog">
+      <UNavigationMenu :items="items" />
+
+      <template #right>
+        <UColorModeButton />
+      </template>
+    </UHeader>
+
     <NuxtRouteAnnouncer />
-    <NuxtPage />
-  </div>
+
+    <UContainer class="py-4">
+      <NuxtPage />
+    </UContainer>
+  </UApp>
 </template>
